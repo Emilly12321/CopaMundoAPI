@@ -1,0 +1,14 @@
+{
+  "name": "CopaMundo-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API didatica da Copa do Mundo 2026 com dados JSON locais",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}

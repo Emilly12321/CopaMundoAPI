@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Copa 2026 | Central de Jogos</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+</head>
+
+<body>
+  <div id="app">
+    <header>
+      <h1>Copa do Mundo 2026</h1>
+      <p>Agenda completa de jogos, grupos, seleções e estádios</p>
+    </header>
+    <main>
+      <section class="stats">
+        <div class="stat"><strong>{{ allMatches.length || '—' }}</strong>jogos</div>
+        <div class="stat"><strong>{{ teams.length || '—' }}</strong>seleções</div>
+        <div class="stat"><strong>{{ stadiums.length || '—' }}</strong>estádios</div>
+      </section>
+
+      <nav>
+        <button v-for="item in tabs" :key="item.id" :class="{active:tab===item.id}" @click="tab=item.id">{{ item.label
+          }}</button>
+      </nav>
+
+      <section class="controls" v-if="tab==='all'">
+        <strong>Exibir:</strong>
+        <button :class="{active:typeFilter==='all'}" @click="typeFilter='all'">Todos</button>
+        <button :class="{active:typeFilter==='group'}" @click="typeFilter='group'">Grupos</button>
+        <button :class="{active:typeFilter==='knockout'}" @click="typeFilter='knockout'">Mata-mata</button>
+      </section>
+      <section class="controls" v-if="tab==='group'">
+        <strong>Grupo:</strong>
+        <div class="groups"><button v-for="group in letterGroups" :class="{active:selectedGroup===group}"
+            @click="selectedGroup=group">{{ group }}</button></div>
+      </section>
+      <section class="controls" v-if="tab==='team'">
+        <strong>Seleção:</strong><select v-model="selectedTeam">
+          <option v-for="team in teams" :value="team.name">{{ team.name }}</option>
+        </select>
+      </section>
+      <section class="controls" v-if="tab==='stadium'">
+        <strong>Estádio:</strong><select v-model="selectedStadium">
+          <option v-for="stadium in stadiums" :value="stadium.name">{{ stadium.name }} — {{ stadium.city }}</option>
+        </select>
+      </section>
+
+      <div class="message" v-if="loading">Carregando os dados...</div>
+      <div class="message" v-else-if="error">{{ error }} Verifique se o backend está ligado em http://localhost:3000.
+      </div>
+      <div class="list" v-else>
+        <article class="card" v-for="match in visibleMatches" :key="match.id">
+          <div class="meta"><span class="badge">{{ phaseName(match) }}</span><span>{{ match.date }}</span></div>
+          <div class="teams">
+            <div class="team"><img v-if="match.homeFlag" :src="match.homeFlag" :alt="match.home"><span>{{ match.home
+                }}</span></div>
+            <div class="score">{{ match.finished ? match.homeScore + ' × ' + match.awayScore : '×' }}</div>
+            <div class="team"><img v-if="match.awayFlag" :src="match.awayFlag" :alt="match.away"><span>{{ match.away
+                }}</span></div>
+          </div>
+          <p class="venue">{{ match.stadium }}, {{ match.city }}</p>
+        </article>
+      </div>
+    </main>
+  </div>
+  
+</body>
+  <script src="assets/js/script.js"></script>
+</html>
